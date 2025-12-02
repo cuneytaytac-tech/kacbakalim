@@ -1,0 +1,149 @@
+{\rtf1\ansi\ansicpg1254\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;\red255\green255\blue255;}
+{\*\expandedcolortbl;;\cssrgb\c100000\c100000\c100000;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\deftab720
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs24 \cf0 \expnd0\expndtw0\kerning0
+/* ------------------------\
+  GENEL SAYFA AYARLARI\
+------------------------ */\
+body \{\
+   margin: 0;\
+   padding: 0;\
+   font-family: 'Courier New', Courier, monospace;\
+   background-color: #0d0d0d;\
+   color: #e6e6e6;\
+   height: 100vh;\
+   overflow: hidden;\
+   display: flex;\
+   flex-direction: column;\
+   align-items: center;\
+   justify-content: center;\
+\}\
+\
+/* ------------------------\
+  ARKA PLAN AN\uc0\u304 MASYONU\
+------------------------ */\
+body::before \{\
+   content: '';\
+   position: absolute;\
+   top: 0; left: 0;\
+   width: 100%; height: 100%;\
+   background: radial-gradient(circle at center, rgba(255,255,255,0.05) 0%, transparent 70%);\
+   animation: twinkle 5s infinite;\
+   z-index: 0;\
+\}\
+\
+@keyframes twinkle \{\
+   0%, 100% \{opacity: 0.3;\}\
+   50% \{opacity: 1;\}\
+\}\
+\
+/* ------------------------\
+  KONTEYNERLER\
+------------------------ */\
+#stepContainer, #adminPanel \{\
+   position: relative;\
+   z-index: 1;\
+   max-width: 600px;\
+   padding: 30px;\
+   background: rgba(20,20,20,0.85);\
+   border: 2px solid #33ffcc;\
+   border-radius: 15px;\
+   box-shadow: 0 0 20px #33ffcc;\
+   text-align: center;\
+   display: none;\
+   animation: fadeIn 1s ease-in;\
+\}\
+\
+@keyframes fadeIn \{\
+   from \{opacity: 0; transform: translateY(-20px);\}\
+   to \{opacity: 1; transform: translateY(0);\}\
+\}\
+\
+/* ------------------------\
+  BUTONLAR\
+------------------------ */\
+button \{\
+   cursor: pointer;\
+   padding: 12px 25px;\
+   font-size: 18px;\
+   font-weight: bold;\
+   color: #0d0d0d;\
+   background-color: #33ffcc;\
+   border: none;\
+   border-radius: 8px;\
+   margin-top: 15px;\
+   transition: transform 0.2s, box-shadow 0.2s;\
+\}\
+\
+button:hover \{\
+   transform: scale(1.05);\
+   box-shadow: 0 0 15px #33ffcc;\
+\}\
+\
+/* ------------------------\
+  MESAJ KUTUSU\
+------------------------ */\
+#messageBox \{\
+   margin-bottom: 20px;\
+   font-size: 20px;\
+   min-height: 50px;\
+   animation: glow 2s infinite alternate;\
+\}\
+\
+@keyframes glow \{\
+   from \{text-shadow: 0 0 5px #33ffcc;\}\
+   to \{text-shadow: 0 0 20px #33ffcc;\}\
+\}\
+\
+/* ------------------------\
+  INPUT KUTUSU\
+------------------------ */\
+#inputAnswer \{\
+   padding: 10px;\
+   font-size: 18px;\
+   border-radius: 8px;\
+   border: 2px solid #33ffcc;\
+   background: #1a1a1a;\
+   color: #e6e6e6;\
+   width: 60%;\
+   text-align: center;\
+   margin-bottom: 10px;\
+   outline: none;\
+\}\
+\
+#inputAnswer:focus \{\
+   border-color: #ffffff;\
+   box-shadow: 0 0 10px #33ffcc;\
+\}\
+\
+/* ------------------------\
+  BA\uc0\u350 LIK / START BUTON\
+------------------------ */\
+#startGame \{\
+   font-size: 24px;\
+   padding: 15px 30px;\
+\}\
+\
+#adminPanel \{\
+   position: fixed;\
+   bottom: 20px;\
+   right: 20px;\
+\}\
+\
+/* ------------------------\
+  K\'dc\'c7\'dcK AN\uc0\u304 MASYONLAR\
+------------------------ */\
+#stepContainer \{\
+   transform: scale(0.95);\
+   animation: popIn 0.5s forwards;\
+\}\
+\
+@keyframes popIn \{\
+   from \{transform: scale(0.5); opacity: 0;\}\
+   to \{transform: scale(1); opacity: 1;\}\
+\}}
